@@ -1,0 +1,1307 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   ESTILOS DE ACCESIBILIDAD
+   ============================================ */
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Minimalist Architectural Palette - Monochromatic with subtle warmth */
+    --neutral-50: 0 0% 98%;      /* Pure white */
+    --neutral-100: 30 5% 96%;    /* Barely warm white */
+    --neutral-200: 30 5% 92%;    /* Subtle warm gray */
+    --neutral-300: 30 4% 85%;    /* Light gray */
+    --neutral-400: 30 3% 65%;    /* Medium gray */
+    --neutral-500: 30 2% 45%;    /* Mid gray */
+    --neutral-600: 30 3% 30%;    /* Dark gray */
+    --neutral-700: 30 4% 20%;    /* Charcoal */
+    --neutral-800: 30 5% 12%;    /* Deep charcoal */
+    --neutral-900: 30 6% 6%;     /* Almost black */
+    
+    /* Single accent - Subtle gold for CTAs only */
+    --accent-gold: 40 35% 55%;   /* Muted gold #b8956a */
+    --accent-gold-hover: 40 35% 48%; /* Darker on hover */
+
+    /* Semantic tokens - Neutral base */
+    --background: var(--neutral-50);
+    --foreground: var(--neutral-800);
+
+    --card: hsl(var(--neutral-50));
+    --card-foreground: var(--neutral-800);
+
+    --popover: hsl(var(--neutral-50));
+    --popover-foreground: var(--neutral-800);
+
+    /* Primary - Subtle gold for CTAs */
+    --primary: var(--accent-gold);
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: var(--accent-gold-hover);
+
+    /* Secondary - neutral tones */
+    --secondary: var(--neutral-100);
+    --secondary-foreground: var(--neutral-700);
+
+    --muted: var(--neutral-100);
+    --muted-foreground: var(--neutral-600);
+
+    --accent: var(--neutral-100);
+    --accent-foreground: var(--neutral-700);
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: var(--neutral-50);
+
+    --border: var(--neutral-200);
+    --input: var(--neutral-200);
+    --ring: var(--accent-gold);
+
+    /* Professional shadows */
+    --shadow-elegant: 0 2px 12px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.1);
+    --shadow-glow: 0 0 40px rgba(0, 0, 0, 0.05);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode silver palette */
+    --background: var(--silver-900);
+    --foreground: var(--silver-200);
+
+    --card: var(--silver-800);
+    --card-foreground: var(--silver-200);
+
+    --popover: var(--silver-800);
+    --popover-foreground: var(--silver-200);
+
+    --primary: var(--accent-green);
+    --primary-foreground: var(--silver-100);
+
+    --secondary: var(--silver-800);
+    --secondary-foreground: var(--silver-200);
+
+    --muted: var(--silver-800);
+    --muted-foreground: var(--silver-400);
+
+    --accent: var(--silver-800);
+    --accent-foreground: var(--silver-200);
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: var(--silver-200);
+
+    --border: var(--silver-700);
+    --input: var(--silver-700);
+    --ring: var(--accent-green);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    font-size: 18px; /* Tamaño base más grande */
+  }
+
+  /* Typography hierarchy with consistent Inter font */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  h1 { @apply text-4xl md:text-6xl lg:text-7xl; }
+  h2 { @apply text-3xl md:text-5xl lg:text-6xl; }
+  h3 { @apply text-2xl md:text-3xl lg:text-4xl; }
+  h4 { @apply text-xl md:text-2xl lg:text-3xl; }
+  h5 { @apply text-lg md:text-xl lg:text-2xl; }
+  h6 { @apply text-base md:text-lg lg:text-xl; }
+
+  /* Body text responsive sizes */
+  .text-body-lg { @apply text-xl md:text-2xl; }
+  .text-body { @apply text-lg md:text-xl; }
+  .text-body-sm { @apply text-base md:text-lg; }
+
+  /* Button text */
+  .text-button { @apply text-base md:text-lg font-medium; }
+
+  /* Textos principales - Silver Edition */
+  .text-silver-elegant {
+    @apply text-slate-900 font-bold;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  /* Textos destacados sobre fondos claros */
+  .text-highlight-silver {
+    @apply text-slate-800 font-semibold;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  /* Navegación - texto claro sobre fondo con bordes sombreados */
+  .text-nav-silver {
+    @apply text-white font-semibold;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.3);
+  }
+}
+
+/* Custom component styles */
+@layer components {
+  .btn-primary-elegant {
+    @apply bg-emerald-600 text-white font-semibold py-3 md:py-4 px-6 md:px-8 rounded-full transition-all duration-300 text-lg md:text-xl;
+    background-color: hsl(160 84% 39%);
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .btn-primary-elegant:hover {
+    background-color: hsl(160 84% 35%);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary-elegant {
+    @apply bg-transparent border border-slate-300 text-slate-700 font-semibold py-3 md:py-4 px-6 md:px-8 rounded-full transition-all duration-300 text-lg md:text-xl;
+  }
+
+  .btn-secondary-elegant:hover {
+    @apply bg-slate-100 text-slate-700;
+  }
+
+  .card-elegant {
+    @apply bg-white border border-slate-200 rounded-xl p-6 md:p-8 transition-all duration-300;
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .card-elegant:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-3px);
+  }
+
+  .bg-silver-gradient {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-hero {
+    background: linear-gradient(180deg, #000000 0%, #18181b 100%);
+  }
+
+  .gradient-subtle {
+    background: linear-gradient(180deg, #fafafa 0%, #f4f4f5 100%);
+  }
+
+  .whatsapp-float {
+    background-color: hsl(160 84% 39%);
+    @apply fixed bottom-5 right-5 md:bottom-6 md:right-6 text-white font-bold py-3 px-5 md:py-4 md:px-7 rounded-full transition-all duration-300 z-50;
+    box-shadow: 0 6px 20px rgba(5, 150, 105, 0.4);
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .whatsapp-float:hover {
+    background-color: hsl(160 84% 35%);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 28px rgba(5, 150, 105, 0.6);
+    animation: none;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--silver-900));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--accent-green));
+    border-radius: 6px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(160 84% 35%);
+  }
+
+  /* Loading animation */
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+
+  .skeleton {
+    animation: shimmer 2s infinite;
+    background: linear-gradient(
+      to right,
+      hsl(var(--silver-200)) 0%,
+      hsl(var(--silver-100)) 20%,
+      hsl(var(--silver-200)) 40%,
+      hsl(var(--silver-200)) 100%
+    );
+    background-size: 1000px 100%;
+  }
+
+  /* Focus visible for accessibility */
+  *:focus-visible {
+    outline: 2px solid hsl(var(--accent-green));
+    outline-offset: 2px;
+  }
+
+  /* Reduced motion for accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Hide Vimeo end screen overlay */
+  .vimeo-wrapper {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .vimeo-wrapper::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 15%;
+    background: linear-gradient(to bottom, transparent, #1f2937);
+    pointer-events: none;
+    z-index: 10;
+  }
+}
+
+/*
+ ============================================
+   MODO ALTO CONTRASTE
+   ============================================ */
+.contrast-high {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 0%;
+  --primary: 0 0% 0%;
+  --primary-foreground: 0 0% 100%;
+  --border: 0 0% 0%;
+}
+
+.contrast-high body {
+  background: white !important;
+  color: black !important;
+}
+
+.contrast-high .bg-gray-50,
+.contrast-high .bg-gray-100 {
+  background: white !important;
+  border: 2px solid black !important;
+}
+
+.contrast-high button {
+  border: 2px solid black !important;
+  font-weight: 600 !important;
+}
+
+/* ============================================
+   MODO AMARILLO (Para lentes amarillos/fotofobia)
+   ============================================ */
+.contrast-yellow {
+  filter: sepia(0.25) saturate(1.1) brightness(0.95);
+}
+
+.contrast-yellow body {
+  background: #fffef5 !important;
+  color: #3d3d00 !important;
+}
+
+.contrast-yellow .bg-white,
+.contrast-yellow [class*="bg-white"] {
+  background: #fffef5 !important;
+  border-color: #e8e6d0 !important;
+}
+
+.contrast-yellow .bg-gray-50,
+.contrast-yellow [class*="bg-gray-50"] {
+  background: #fffce8 !important;
+}
+
+.contrast-yellow .bg-gray-100,
+.contrast-yellow [class*="bg-gray-100"] {
+  background: #fff9d8 !important;
+}
+
+.contrast-yellow .bg-blue-50,
+.contrast-yellow [class*="bg-blue-50"] {
+  background: #f5f3e8 !important;
+}
+
+.contrast-yellow .bg-green-50,
+.contrast-yellow [class*="bg-green-50"] {
+  background: #f8f6e8 !important;
+}
+
+.contrast-yellow .bg-purple-50,
+.contrast-yellow [class*="bg-purple-50"] {
+  background: #faf8f0 !important;
+}
+
+.contrast-yellow .bg-yellow-50,
+.contrast-yellow [class*="bg-yellow-50"] {
+  background: #fffef0 !important;
+}
+
+.contrast-yellow .text-gray-600,
+.contrast-yellow [class*="text-gray-600"] {
+  color: #5a5a00 !important;
+}
+
+.contrast-yellow .text-gray-700,
+.contrast-yellow [class*="text-gray-700"] {
+  color: #4a4a00 !important;
+}
+
+.contrast-yellow .text-gray-800,
+.contrast-yellow [class*="text-gray-800"] {
+  color: #3d3d00 !important;
+}
+
+.contrast-yellow .text-gray-900,
+.contrast-yellow [class*="text-gray-900"] {
+  color: #2d2d00 !important;
+}
+
+.contrast-yellow [class*="bg-white"],
+.contrast-yellow [class*="bg-gray"] {
+  filter: brightness(0.96);
+}
+
+.contrast-yellow button {
+  filter: brightness(0.95) saturate(0.9);
+}
+
+.contrast-yellow [class*="border"] {
+  border-color: #e8e6d0 !important;
+}
+
+.contrast-yellow [class*="shadow"] {
+  box-shadow: 0 2px 8px rgba(100, 100, 0, 0.1) !important;
+}
+
+/* ============================================
+   MODO OSCURO (Para sensibilidad a la luz)
+   ============================================ */
+.contrast-dark {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --primary: 142.1 70.6% 45.3%;
+  --primary-foreground: 144.9 80.4% 10%;
+}
+
+.contrast-dark body {
+  background: #1a1a1a !important;
+  color: #e0e0e0 !important;
+}
+
+.contrast-dark .bg-white,
+.contrast-dark [class*="bg-white"] {
+  background: #2a2a2a !important;
+  color: #e0e0e0 !important;
+  border-color: #404040 !important;
+}
+
+.contrast-dark .bg-gray-50,
+.contrast-dark [class*="bg-gray-50"] {
+  background: #252525 !important;
+  color: #e0e0e0 !important;
+}
+
+.contrast-dark .bg-gray-100,
+.contrast-dark [class*="bg-gray-100"] {
+  background: #2f2f2f !important;
+  color: #e0e0e0 !important;
+}
+
+.contrast-dark .bg-blue-50,
+.contrast-dark [class*="bg-blue-50"] {
+  background: #1a2a3a !important;
+  color: #b0d0e0 !important;
+}
+
+.contrast-dark .bg-green-50,
+.contrast-dark [class*="bg-green-50"] {
+  background: #1a2a1a !important;
+  color: #b0e0b0 !important;
+}
+
+.contrast-dark .bg-purple-50,
+.contrast-dark [class*="bg-purple-50"] {
+  background: #2a1a3a !important;
+  color: #d0b0e0 !important;
+}
+
+.contrast-dark .bg-yellow-50,
+.contrast-dark [class*="bg-yellow-50"] {
+  background: #3a3a1a !important;
+  color: #e0e0b0 !important;
+}
+
+.contrast-dark .bg-red-50,
+.contrast-dark [class*="bg-red-50"] {
+  background: #3a1a1a !important;
+  color: #e0b0b0 !important;
+}
+
+.contrast-dark .bg-gradient-to-b,
+.contrast-dark [class*="bg-gradient"] {
+  background: linear-gradient(to bottom, #2a2a2a, #1a1a1a) !important;
+}
+
+.contrast-dark .text-gray-600,
+.contrast-dark [class*="text-gray-600"] {
+  color: #b0b0b0 !important;
+}
+
+.contrast-dark .text-gray-700,
+.contrast-dark [class*="text-gray-700"] {
+  color: #c0c0c0 !important;
+}
+
+.contrast-dark .text-gray-800,
+.contrast-dark [class*="text-gray-800"] {
+  color: #d0d0d0 !important;
+}
+
+.contrast-dark .text-gray-900,
+.contrast-dark [class*="text-gray-900"] {
+  color: #e0e0e0 !important;
+}
+
+.contrast-dark .text-blue-900,
+.contrast-dark [class*="text-blue-900"],
+.contrast-dark .text-blue-800,
+.contrast-dark [class*="text-blue-800"] {
+  color: #90c0e0 !important;
+}
+
+.contrast-dark .text-green-900,
+.contrast-dark [class*="text-green-900"],
+.contrast-dark .text-green-800,
+.contrast-dark [class*="text-green-800"] {
+  color: #90e090 !important;
+}
+
+.contrast-dark .text-purple-900,
+.contrast-dark [class*="text-purple-900"],
+.contrast-dark .text-purple-800,
+.contrast-dark [class*="text-purple-800"] {
+  color: #c090e0 !important;
+}
+
+.contrast-dark .text-yellow-900,
+.contrast-dark [class*="text-yellow-900"],
+.contrast-dark .text-yellow-800,
+.contrast-dark [class*="text-yellow-800"] {
+  color: #e0e090 !important;
+}
+
+.contrast-dark .border,
+.contrast-dark [class*="border"] {
+  border-color: #404040 !important;
+}
+
+.contrast-dark button {
+  filter: brightness(0.9);
+}
+
+.contrast-dark [class*="shadow"] {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ============================================
+   MODO FILTRO LUZ AZUL (Para uso nocturno)
+   ============================================ */
+.contrast-blue-light {
+  filter: sepia(0.15) saturate(1.05) hue-rotate(-5deg) brightness(0.97);
+}
+
+.contrast-blue-light body {
+  background: #fff8f0 !important;
+  color: #3d3400 !important;
+}
+
+.contrast-blue-light .bg-white,
+.contrast-blue-light [class*="bg-white"] {
+  background: #fff8f0 !important;
+  border-color: #e8dcc0 !important;
+}
+
+.contrast-blue-light .bg-gray-50,
+.contrast-blue-light [class*="bg-gray-50"] {
+  background: #fff5e8 !important;
+}
+
+.contrast-blue-light .bg-gray-100,
+.contrast-blue-light [class*="bg-gray-100"] {
+  background: #fff0d8 !important;
+}
+
+.contrast-blue-light .bg-blue-50,
+.contrast-blue-light [class*="bg-blue-50"] {
+  background: #ffe8d0 !important;
+}
+
+.contrast-blue-light .bg-blue-100,
+.contrast-blue-light [class*="bg-blue-100"] {
+  background: #ffd8c0 !important;
+}
+
+.contrast-blue-light .bg-blue-200,
+.contrast-blue-light [class*="bg-blue-200"] {
+  background: #ffc8b0 !important;
+}
+
+.contrast-blue-light .text-blue-600,
+.contrast-blue-light [class*="text-blue-600"],
+.contrast-blue-light .text-blue-700,
+.contrast-blue-light [class*="text-blue-700"],
+.contrast-blue-light .text-blue-800,
+.contrast-blue-light [class*="text-blue-800"],
+.contrast-blue-light .text-blue-900,
+.contrast-blue-light [class*="text-blue-900"] {
+  color: #8b6914 !important;
+}
+
+.contrast-blue-light button[class*="bg-blue"],
+.contrast-blue-light [class*="bg-blue"] {
+  filter: hue-rotate(-30deg) saturate(0.7);
+}
+
+.contrast-blue-light [class*="border-blue"] {
+  border-color: #d8c8a0 !important;
+}
+
+.contrast-blue-light [class*="shadow"] {
+  box-shadow: 0 2px 8px rgba(139, 105, 20, 0.15) !important;
+}
+
+/* ============================================
+   TAMAÑOS DE FUENTE - Modo Grande (18px)
+   ============================================ */
+.font-large {
+  font-size: 112.5%;
+}
+
+.font-large h1 { 
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+.font-large h2 { 
+  font-size: 1.875rem;
+  line-height: 1.3;
+}
+.font-large h3 { 
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+.font-large h4 { 
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.font-large p { 
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+/* Botones en modo grande - sin romper layout */
+.font-large button {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+/* ============================================
+   TAMAÑOS DE FUENTE - Modo Muy Grande (20px)
+   ============================================ */
+.font-xlarge {
+  font-size: 125%;
+}
+
+.font-xlarge h1 { 
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+.font-xlarge h2 { 
+  font-size: 2rem;
+  line-height: 1.3;
+}
+.font-xlarge h3 { 
+  font-size: 1.75rem;
+  line-height: 1.4;
+}
+.font-xlarge h4 { 
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+.font-xlarge p { 
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+/* Botones en modo muy grande - sin romper layout */
+.font-xlarge button {
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+/* Asegurar que el texto no se desborde */
+.font-large *,
+.font-xlarge * {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Los iconos mantienen su tamaño */
+.font-large svg,
+.font-xlarge svg {
+  flex-shrink: 0;
+  width: 1.25em;
+  height: 1.25em;
+}
+
+/* ============================================
+   MOVIMIENTO REDUCIDO
+   ============================================ */
+.reduced-motion * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+.reduced-motion .animate-spin,
+.reduced-motion .animate-pulse {
+  animation: none !important;
+}
+
+/* ============================================
+   MEJORAS GENERALES
+   ============================================ */
+*:focus-visible {
+  outline: 3px solid #059669 !important;
+  outline-offset: 2px !important;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+button:active {
+  filter: brightness(0.9);
+}
+
+input:focus,
+textarea:focus {
+  caret-color: #059669 !important;
+}
+
+
+/* MODO OSCURO MEJORADO */
+.contrast-dark body {
+  background: #1a1a1a !important;
+  color: #e0e0e0 !important;
+}
+
+.contrast-dark .bg-white,
+.contrast-dark [class*="bg-white"] {
+  background: #2a2a2a !important;
+  color: #e0e0e0 !important;
+  border-color: #505050 !important;
+}
+
+.contrast-dark .bg-gray-50 {
+  background: #1f1f1f !important;
+  color: #e0e0e0 !important;
+}
+
+.contrast-dark .bg-gray-100 {
+  background: #2a2a2a !important;
+  color: #e0e0e0 !important;
+}
+
+.contrast-dark .bg-gray-200 {
+  background: #353535 !important;
+  color: #e0e0e0 !important;
+}
+
+.contrast-dark .bg-blue-600 {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+.contrast-dark .bg-emerald-600 {
+  background: #059669 !important;
+  color: #ffffff !important;
+}
+
+.contrast-dark .bg-purple-600 {
+  background: #9333ea !important;
+  color: #ffffff !important;
+}
+
+.contrast-dark .bg-gradient-to-b,
+.contrast-dark .bg-gradient-to-br {
+  background: linear-gradient(to bottom right, #2a2a2a, #1a1a1a) !important;
+}
+
+.contrast-dark .text-gray-600 {
+  color: #b0b0b0 !important;
+}
+
+.contrast-dark .text-gray-700 {
+  color: #c0c0c0 !important;
+}
+
+.contrast-dark .text-gray-800 {
+  color: #d0d0d0 !important;
+}
+
+.contrast-dark .text-gray-900 {
+  color: #e0e0e0 !important;
+}
+
+.contrast-dark .border {
+  border-color: #505050 !important;
+}
+
+.contrast-dark .border-2 {
+  border-color: #606060 !important;
+}
+
+.contrast-dark .border-4 {
+  border-color: #707070 !important;
+}
+
+.contrast-dark button {
+  border-color: #505050 !important;
+}
+
+.contrast-dark button:hover {
+  filter: brightness(1.2);
+}
+
+.contrast-dark [class*="shadow"] {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6) !important;
+}
+
+
+/* Mejorar contraste de texto en modo oscuro */
+.contrast-dark h1,
+.contrast-dark h2,
+.contrast-dark h3,
+.contrast-dark h4,
+.contrast-dark h5,
+.contrast-dark h6 {
+  color: #ffffff !important;
+}
+
+.contrast-dark p {
+  color: #e0e0e0 !important;
+}
+
+.contrast-dark span {
+  color: #d0d0d0 !important;
+}
+
+/* Botones con fondos grises - texto más claro */
+.contrast-dark button {
+  color: #ffffff !important;
+}
+
+/* Botones específicos con colores */
+.contrast-dark .bg-blue-600,
+.contrast-dark .bg-emerald-600,
+.contrast-dark .bg-green-600,
+.contrast-dark .bg-purple-600,
+.contrast-dark .bg-red-600 {
+  color: #ffffff !important;
+}
+
+/* Texto en cards y contenedores */
+.contrast-dark .card,
+.contrast-dark [class*="Card"] {
+  color: #e0e0e0 !important;
+}
+
+/* Placeholder text más visible */
+.contrast-dark input::placeholder,
+.contrast-dark textarea::placeholder {
+  color: #808080 !important;
+}
+
+/* Links más visibles */
+.contrast-dark a {
+  color: #60a5fa !important;
+}
+
+.contrast-dark a:hover {
+  color: #93c5fd !important;
+}
+
+
+/* Arreglar botones grandes que se desbordan */
+button[class*="h-auto"] {
+  min-height: fit-content !important;
+  height: auto !important;
+  white-space: normal !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+button[class*="h-auto"] > div {
+  width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+}
+
+button[class*="h-auto"] h3,
+button[class*="h-auto"] p {
+  overflow-wrap: break-word !important;
+  word-wrap: break-word !important;
+  hyphens: auto !important;
+  max-width: 100% !important;
+}
+
+/* Asegurar que los iconos no se deformen */
+button[class*="h-auto"] svg {
+  flex-shrink: 0 !important;
+  min-width: 4rem !important;
+  min-height: 4rem !important;
+}
+
+/* Grid de botones con mejor espaciado */
+.grid button[class*="h-auto"] {
+  align-items: flex-start !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+
+/* ALTO CONTRASTE SIN BRILLO - Para fotofobia severa */
+.contrast-high-dark body {
+  background: #1a1a1a !important;
+  color: #e0e0e0 !important;
+}
+
+.contrast-high-dark .bg-white,
+.contrast-high-dark [class*="bg-white"] {
+  background: #2a2a2a !important;
+  color: #e0e0e0 !important;
+  border-color: #606060 !important;
+}
+
+.contrast-high-dark .bg-gray-50,
+.contrast-high-dark .bg-gray-100,
+.contrast-high-dark .bg-gray-200 {
+  background: #2a2a2a !important;
+  color: #e0e0e0 !important;
+}
+
+/* Colores convertidos a escala de grises oscuros */
+.contrast-high-dark .bg-blue-50,
+.contrast-high-dark .bg-blue-100,
+.contrast-high-dark .bg-blue-600,
+.contrast-high-dark .bg-green-50,
+.contrast-high-dark .bg-green-100,
+.contrast-high-dark .bg-emerald-600,
+.contrast-high-dark .bg-purple-50,
+.contrast-high-dark .bg-purple-100,
+.contrast-high-dark .bg-purple-600,
+.contrast-high-dark .bg-yellow-50,
+.contrast-high-dark .bg-red-50 {
+  background: #3a3a3a !important;
+  color: #ffffff !important;
+}
+
+.contrast-high-dark .bg-gradient-to-b,
+.contrast-high-dark .bg-gradient-to-br {
+  background: linear-gradient(to bottom right, #2a2a2a, #1a1a1a) !important;
+}
+
+/* Texto siempre claro */
+.contrast-high-dark h1,
+.contrast-high-dark h2,
+.contrast-high-dark h3,
+.contrast-high-dark h4,
+.contrast-high-dark h5,
+.contrast-high-dark h6 {
+  color: #ffffff !important;
+}
+
+.contrast-high-dark p,
+.contrast-high-dark span,
+.contrast-high-dark div {
+  color: #e0e0e0 !important;
+}
+
+.contrast-high-dark button {
+  background: #3a3a3a !important;
+  color: #ffffff !important;
+  border: 2px solid #606060 !important;
+  font-weight: 600 !important;
+}
+
+.contrast-high-dark button:hover {
+  background: #4a4a4a !important;
+  border-color: #808080 !important;
+}
+
+/* Bordes visibles */
+.contrast-high-dark .border,
+.contrast-high-dark .border-2,
+.contrast-high-dark .border-4 {
+  border-color: #606060 !important;
+}
+
+/* Sin sombras brillantes */
+.contrast-high-dark [class*="shadow"] {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Inputs y textareas */
+.contrast-high-dark input,
+.contrast-high-dark textarea {
+  background: #2a2a2a !important;
+  color: #ffffff !important;
+  border-color: #606060 !important;
+}
+
+.contrast-high-dark input::placeholder,
+.contrast-high-dark textarea::placeholder {
+  color: #808080 !important;
+}
+
+
+/* ALTO CONTRASTE - Máxima intensidad */
+.contrast-high body {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+.contrast-high * {
+  color: #000000 !important;
+}
+
+.contrast-high .bg-white,
+.contrast-high [class*="bg-white"],
+.contrast-high .bg-gray-50,
+.contrast-high .bg-gray-100,
+.contrast-high .bg-gray-200 {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 3px solid #000000 !important;
+}
+
+/* Todos los fondos de colores a blanco */
+.contrast-high .bg-blue-50,
+.contrast-high .bg-blue-100,
+.contrast-high .bg-blue-600,
+.contrast-high .bg-green-50,
+.contrast-high .bg-green-100,
+.contrast-high .bg-emerald-50,
+.contrast-high .bg-emerald-600,
+.contrast-high .bg-purple-50,
+.contrast-high .bg-purple-100,
+.contrast-high .bg-purple-600,
+.contrast-high .bg-yellow-50,
+.contrast-high .bg-yellow-100,
+.contrast-high .bg-red-50,
+.contrast-high .bg-red-100,
+.contrast-high .bg-orange-50,
+.contrast-high .bg-pink-50 {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 3px solid #000000 !important;
+}
+
+.contrast-high .bg-gradient-to-b,
+.contrast-high .bg-gradient-to-br,
+.contrast-high [class*="bg-gradient"] {
+  background: #ffffff !important;
+}
+
+/* Texto negro puro */
+.contrast-high h1,
+.contrast-high h2,
+.contrast-high h3,
+.contrast-high h4,
+.contrast-high h5,
+.contrast-high h6,
+.contrast-high p,
+.contrast-high span,
+.contrast-high div,
+.contrast-high button,
+.contrast-high a {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+/* Botones con bordes gruesos */
+.contrast-high button {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 4px solid #000000 !important;
+  font-weight: 800 !important;
+}
+
+.contrast-high button:hover {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Bordes negros gruesos */
+.contrast-high .border,
+.contrast-high .border-2 {
+  border: 3px solid #000000 !important;
+}
+
+.contrast-high .border-4 {
+  border: 5px solid #000000 !important;
+}
+
+/* Sin sombras */
+.contrast-high [class*="shadow"] {
+  box-shadow: 0 0 0 3px #000000 !important;
+}
+
+/* Inputs con bordes gruesos */
+.contrast-high input,
+.contrast-high textarea {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 3px solid #000000 !important;
+  font-weight: 700 !important;
+}
+
+.contrast-high input::placeholder,
+.contrast-high textarea::placeholder {
+  color: #000000 !important;
+  opacity: 0.7 !important;
+  font-weight: 700 !important;
+}
+
+/* Cards y contenedores */
+.contrast-high .card,
+.contrast-high [class*="Card"] {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 4px solid #000000 !important;
+}
+
+
+/* Mejorar contraste de textos de colores en modo oscuro */
+.contrast-dark .text-blue-600,
+.contrast-dark .text-blue-700,
+.contrast-dark .text-blue-800,
+.contrast-dark .text-blue-900 {
+  color: #93c5fd !important;
+}
+
+.contrast-dark .text-green-600,
+.contrast-dark .text-green-700 {
+  color: #86efac !important;
+}
+
+.contrast-dark .text-red-600,
+.contrast-dark .text-red-700 {
+  color: #fca5a5 !important;
+}
+
+/* Listas y elementos con viñetas */
+.contrast-dark ul li,
+.contrast-dark ol li {
+  color: #e0e0e0 !important;
+}
+
+/* Links y elementos interactivos */
+.contrast-dark a,
+.contrast-dark [role="link"] {
+  color: #93c5fd !important;
+}
+
+.contrast-dark a:hover {
+  color: #bfdbfe !important;
+}
+
+/* Títulos de secciones */
+.contrast-dark h1,
+.contrast-dark h2,
+.contrast-dark h3 {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Emojis y símbolos - asegurar visibilidad */
+.contrast-dark .emoji,
+.contrast-dark [class*="emoji"] {
+  filter: brightness(1.2);
+}
+
+
+/* Mejorar legibilidad en Alto Contraste Sin Brillo */
+.contrast-high-dark .text-blue-600,
+.contrast-high-dark .text-blue-700,
+.contrast-high-dark .text-blue-800,
+.contrast-high-dark .text-blue-900,
+.contrast-high-dark .text-green-600,
+.contrast-high-dark .text-green-700,
+.contrast-high-dark .text-green-800,
+.contrast-high-dark .text-green-900 {
+  color: #c0c0c0 !important;
+}
+
+.contrast-high-dark ul li,
+.contrast-high-dark ol li {
+  color: #e0e0e0 !important;
+}
+
+.contrast-high-dark a {
+  color: #b0b0b0 !important;
+  text-decoration: underline;
+}
+
+.contrast-high-dark a:hover {
+  color: #ffffff !important;
+}
+
+
+/* Scroll personalizado para panel de accesibilidad */
+.overflow-y-auto::-webkit-scrollbar {
+  width: 8px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Para Firefox */
+.overflow-y-auto {
+  scrollbar-width: thin;
+  scrollbar-color: #888 #f1f1f1;
+}
+
+
+/* ALTO CONTRASTE - Corregido para evitar pantalla negra */
+.contrast-high {
+  background: #ffffff !important;
+}
+
+.contrast-high body {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+.contrast-high * {
+  border-color: #000000 !important;
+}
+
+.contrast-high .bg-white,
+.contrast-high [class*="bg-"],
+.contrast-high div,
+.contrast-high section {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+.contrast-high h1,
+.contrast-high h2,
+.contrast-high h3,
+.contrast-high h4,
+.contrast-high p,
+.contrast-high span,
+.contrast-high button,
+.contrast-high a {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+.contrast-high button {
+  background: #ffffff !important;
+  border: 4px solid #000000 !important;
+}
+
+.contrast-high button:hover {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+.contrast-high .border {
+  border: 3px solid #000000 !important;
+}
+
+.contrast-high input,
+.contrast-high textarea {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 3px solid #000000 !important;
+}
